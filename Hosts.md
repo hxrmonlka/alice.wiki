@@ -34,10 +34,6 @@ easy-hosts.hosts = {
 - Desktop: GNOME with GDM. `asusd` runs for the keyboard backlight, and a oneshot service sets a static color.
 - Main use: slightly more for the gaming side.
 
-### aux-mini
-- The namespace `flake.custom.aux-mini` exists in `modules/parts.nix`.
-- No host is registered for it yet, and it has no module files.
-
 ### Other systems
 - `modules/_systems` is for systems that do not run NixOS. The namespace is `flake.custom.system-modules`.
 - `arch/arch.nix` defines `arch-linux`. It only enables `allowUnfree`.
