@@ -114,6 +114,7 @@ If you think you did something wrong during install, you can cancel and get back
   ```
   root # nixos-rebuild switch
   ```
+- But why rebuild now? *Nix settings configured just now are not applied to the system yet; they still need to be rebuilt.*
 - You may choose to use the `--offline` flag for this rebuild.
 ##### Using Alice
 - You will need to clone the Alice repository with git. `test-den` is the working branch, so clone that one. I recommend cloning the repository to `$HOME/.local/share/alice` as it doesn't clutter your home directory. Unlike mine. :(
