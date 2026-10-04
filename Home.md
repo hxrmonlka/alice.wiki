@@ -12,7 +12,7 @@ There are multiple things you could learn about how Alice is configured, etc.
 - [[AMD]]: Options and presets for AMD GPUs and CPUs.
 - [[Nvidia]]: Options for Nvidia GPUs, including PRIME hybrid graphics.
 ### Branches
-- `test-den` is the working branch. Clone this one.
+- `test-den` is the working branch. Specifically clone this branch if you're working on Alice.
 - `tanu` receives `test-den` daily.
 - `main` only receives changes when the dotfiles are stable.
 ### Introduction
