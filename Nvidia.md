@@ -68,4 +68,4 @@ The `hardware.alice.vulkan` module supports two Nvidia paths:
   };
 }
 ```
-If more than one host needs the same values, make a preset in `modules/hardware/settings/`. See [[Design_V2]].
+If more than one host needs the same values, make a preset in `modules/hardware/settings/`. See [[Design]].
