@@ -37,7 +37,7 @@ The default is `xe`. The `legacy` tier keeps `i965` because it works better in s
 - `hardware.graphics` gets 64-bit and 32-bit packages for your tier. Steam and Wine use the 32-bit packages.
 - `LIBVA_DRIVER_NAME` is `i965` on `pre-broadwell` and `iHD` on the other tiers. If a browser has video problems, set it to `i965` for the session.
 - `hardware.enableRedistributableFirmware` is `true` (as a default).
-- Vulkan on Intel uses ANV from Mesa. It needs no extra package. See `hardware.alice.vulkan` in [[Design_V2]].
+- Vulkan on Intel uses ANV from Mesa. It needs no extra package. See `hardware.alice.vulkan` in [[Design]].
 
 ### Assertions
 The build stops with a message when you combine options in the wrong way:
