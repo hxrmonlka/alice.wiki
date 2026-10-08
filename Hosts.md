@@ -35,10 +35,7 @@ easy-hosts.hosts = {
 - Main use: slightly more for the gaming side.
 
 ### Other systems
-- `modules/_systems` is for systems that do not run NixOS. The namespace is `flake.custom.system-modules`.
-- `arch/arch.nix` defines `arch-linux`. It only enables `allowUnfree`.
-- `gentoo.nix` and `macos.nix` are empty.
-- import-tree ignores paths that contain `/_`. Alice does not load `_systems` automatically. See [[Troubleshooting]].
+- `modules/systems` is for non-NixOS Linux distributions, mainly because other people like *yixanni* does not daily drive a NixOS system, and yet, they still prefer managing their dotfiles through Nix with Alice.
 
 ### Adding a host
 1. Add a namespace for the host in `modules/parts.nix`.
