@@ -6,7 +6,7 @@
 	- `elinks`+`dd` in the terminal.
 	- In an actual Desktop Environment, use a browser. (it's this simple.)
 #### In Your Desktop
-- You must install `elinks` using your package manager first, for me on Bedrock Linux, it would be something like this: `sudo strat arch pacman -S elinks`.
+- You must install `elinks` using your package manager first, for me on Bedrock Linux, it would be something like this: `brl strat void xbps-install elinks`.
 - Using the `elinks` command, visit the NixOS Download page with:
   ```bash
   $ elinks https://nixos.org/download/
