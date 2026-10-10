@@ -5,7 +5,7 @@
 - To learn the modules that are used:
 	- flake-parts official documentation: https://flake.parts/
 	- import-tree by vic: https://github.com/denful/import-tree/ (documentation: https://import-tree.oeiuwq.com)
-	- nix-wrapper-modules: https://nix-community.github.io/nix-wrapper-modules/ (the project moved from BirdeeHub to nix-community. Alice still uses the input `github:BirdeeHub/nix-wrapper-modules`.)
+	- nix-wrapper-modules: https://nix-community.github.io/nix-wrapper-modules/
 	- easy-hosts: https://github.com/tgirlcloud/easy-hosts
 	- Fortunately, there's also a template for this (I use this every time): https://github.com/vimjoyer/flake-parts-wrapped-template.
 
