@@ -4,7 +4,7 @@
   alice
   ├── flake.nix
   ├── modules
-  │   ├── _systems
+  │   ├── systems
   │   ├── common
   │   │   └── home
   │   ├── gaming
@@ -37,7 +37,7 @@
 
 | Path                        | What goes there                                                                                       |
 | --------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `modules/_systems`          | Modules for systems that do not run NixOS. import-tree skips this directory.                          |
+| `modules/systems`           | Modules for systems that do not run NixOS. import-tree skips this directory.                          |
 | `modules/common`            | NixOS modules that many hosts share: boot, fonts, nix settings, services, virtualisation.             |
 | `modules/common/home`       | Home Manager modules that many hosts share (fastfetch).                                               |
 | `modules/gaming`            | Gaming settings and packages.                                                                         |
@@ -51,7 +51,7 @@
 
 - Most important files of this config are none other than `parts.nix` and `flake.nix`.
 - `flake.nix` only holds the inputs and one call: `mkFlake` with `import-tree ./modules`. Every `.nix` file under `modules` becomes a flake-parts module.
-- import-tree ignores any path that contains `/_`. A file or directory with a leading underscore is never loaded.
+- import-tree ignores any path that contains an underscore as the first character of that name.
 - `parts.nix` declares the namespaces. Here is the shape of it:
   ```nix
   {lib, ...}: {
@@ -91,7 +91,7 @@
 ## Standards - First Part, Reasoning
 The way everything is organized could be broken down in these 4 simple questions:
 - Is this a system configuration or a home module?
-	- Which host uses this module? (if system)
+	- Which host uses this module? (if system: `<host>/settings/`, or if it's a home module: `home/<user>/...`)
 - What is this part of?
 - What is it made for?
 You then decide where the module should be placed, could be in `hardware`, `gaming`, `common`, or anywhere, so as long as your reason is rational. Then it can be easily found or used within the codebase.
@@ -102,10 +102,10 @@ At some point, you'll come across a conflict in organizing your files, whether i
 In that case, there will always be priorities. For example, `hardware/drivers/intel.nix` holds the generic and reusable logic: option declarations and the actual implementation. It knows nothing about any specific host. Meanwhile `hardware/settings/intel.nix` imports that driver module and sets the concrete values a host actually needs (`generation = "legacy"`, `openclLegacy = true`, etc).
 
 Priority order when deciding where something goes:
-1. **Reusability first.** If the logic could apply to more than one host, or could vary per host, it belongs in `drivers` (or the equivalent generic module) as options, not hardcoded values.
-2. **Specificity last.** Once something is host or use case specific (a fixed value, a toggle you're certain about), it goes in `settings` (or a host's own directory) as a thin config on top of the generic module.
-3. **Never duplicate the same option value across multiple settings files.** If two or more hosts need the same values, that combination becomes its own shared preset instead of copy-pasted into each host.
-4. **When in doubt, generic wins.** It costs nothing to keep a module generic and unused by only one host today, but it costs a rewrite later if you hardcode and then need it elsewhere.
+1. Reusability:  If the module's logic could apply to more than one host, or could vary per host, it belongs in `drivers` (or the equivalent generic module) as options.
+2. Specificity: Once something is host or use case specific (a fixed value and/or a toggle you're certain about), it goes in `settings` (or a host's own directory) as a thin config on top of the generic module.
+3. Do not duplicate the same option/value in multiple modules, prefer making a shared/common module instead.
+4. It costs nothing to keep a module generic and unused by only one host today, but it costs a rewrite later if you hardcode and then need it elsewhere. Though, I'm assuming you're pretty aware of what you want to do.
 
 This keeps `drivers` a stable library of hardware capability, and `settings` a disposable, per-host decision layer that's cheap to change without touching the underlying module.
 
@@ -146,6 +146,6 @@ The CodeRabbit review config (`.coderabbit.yaml`) checks pull requests to `test-
 | `scripts/sync-dms-settings.sh`                | Saves the live DMS settings (`dms ipc call settings dump`) to `modules/home/alice/desktop/dms-settings.json`. DMS must run. |
 | `scripts/sync-dms-kdl.sh`                     | Copies the DMS Niri color file from `~/.config/niri/dms` into the repo.                                   |
 | `scripts/sync-noctalia-kdl.sh`                | Copies `~/.config/niri/noctalia.kdl` to `modules/home/konoe/desktop/noctalia.kdl`.                        |
-| `scripts/install-git-hooks.sh`                | Sets `core.hooksPath` to `.githooks`.                                                                     |
+| `scripts/setup-hooks.sh`                      | Sets `core.hooksPath` to `.githooks`.                                                                     |
 | `.githooks/pre-commit`                        | Runs `sync-noctalia-kdl.sh` and stages `noctalia.kdl` before each commit.                                 |
 | `.github/workflows/weekly-flake-update.yml`   | Runs `nix flake update` every Monday at 05:00 UTC. It opens a pull request to `test-den` from `ci/weekly-flake-update`. |
