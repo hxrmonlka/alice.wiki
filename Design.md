@@ -141,11 +141,11 @@ The CodeRabbit review config (`.coderabbit.yaml`) checks pull requests to `test-
 - `scripts/**` follow POSIX where possible.
 
 ## Scripts and automation
-| File                                          | What it does                                                                                              |
-| --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `scripts/sync-dms-settings.sh`                | Saves the live DMS settings (`dms ipc call settings dump`) to `modules/home/alice/desktop/dms-settings.json`. DMS must run. |
-| `scripts/sync-dms-kdl.sh`                     | Copies the DMS Niri color file from `~/.config/niri/dms` into the repo.                                   |
-| `scripts/sync-noctalia-kdl.sh`                | Copies `~/.config/niri/noctalia.kdl` to `modules/home/konoe/desktop/noctalia.kdl`.                        |
-| `scripts/setup-hooks.sh`                      | Sets `core.hooksPath` to `.githooks`.                                                                     |
-| `.githooks/pre-commit`                        | Runs `sync-noctalia-kdl.sh` and stages `noctalia.kdl` before each commit.                                 |
-| `.github/workflows/weekly-flake-update.yml`   | Runs `nix flake update` every Monday at 05:00 UTC. It opens a pull request to `test-den` from `ci/weekly-flake-update`. |
+| File                                        | What it does                                                                                                                |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/sync-dms-settings`              | This dumps the DMS session's current configuration to `modules/home/alice/desktop/dms-settings.json`, though, this action could be replaced by Lumina CLI commands. |
+| `scripts/sync-dms-kdl`                   | Copies the DMS Niri color file from `~/.config/niri/dms` into the repo. Though... this isn't used much as `serpentine` mains Mango now as its WM, but it'll soon be replaced by Lumina CLI commands.                                                     |
+| `scripts/sync-noctalia-kdl`              | Copies `~/.config/niri/noctalia.kdl` to `modules/home/konoe/desktop/noctalia.kdl`. This one is also going to be replaced by Lumina CLI commands soon.                                         |
+| `scripts/setup-hooks.sh`                    | Sets `core.hooksPath` to `.githooks`.                                                                                       |
+| `.githooks/pre-commit`                      | Runs `sync-noctalia-kdl.sh` and stages `noctalia.kdl` before each commit.                                                   |
+| `.github/workflows/weekly-flake-update.yml` | Runs `nix flake update` every Monday at 05:00 UTC. It opens a pull request to `test-den` from `ci/weekly-flake-update`.     |
