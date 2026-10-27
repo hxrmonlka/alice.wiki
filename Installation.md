@@ -1,5 +1,5 @@
 > [!NOTE]
-  > You may only use this as a reference.
+  > You may only use this page as a reference.
 #### Get a graphical NixOS ISO Image
 - The current NixOS release is 26.05. The graphical ISO for 64-bit Intel/AMD is at `https://channels.nixos.org/nixos-26.05/latest-nixos-graphical-x86_64-linux.iso`.
 - To get started, either use:
