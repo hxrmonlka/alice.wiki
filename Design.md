@@ -78,7 +78,6 @@
 | ------------------------------ | --------------------------- | ------------------------------------------------ |
 | `flake.custom.serpentine`      | `modules/hosts/serpentine`  | System-level config for Serpentine.              |
 | `flake.custom.tanuki`          | `modules/hosts/tanuki`      | System-level config for Tanuki.                  |
-| `flake.custom.aux-mini`        | none yet                    | Reserved for a future host.                      |
 | `flake.custom.alice`           | `modules/home/alice`        | Home Manager modules for user alice.             |
 | `flake.custom.konoe`           | `modules/home/konoe`        | Home Manager modules for user konoe.             |
 | `flake.custom.commonModules`   | `modules/common`            | Shared NixOS modules.                            |
