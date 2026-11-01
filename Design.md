@@ -47,7 +47,7 @@
 | `modules/home/alice`        | Home Manager modules for user alice. Niri, DankMaterialShell and mango are configured here.           |
 | `modules/home/konoe`        | Home Manager modules for user konoe. Niri and Noctalia are configured here.                           |
 | `modules/hosts`             | One directory for each host, plus `default.nix` (host registration) and `dev-shell.nix` (VM testing). |
-| `scripts`                   | Settings sync scripts and the git hook installer.                                                     |
+| `scripts`                   | Git hook installer only. Settings synchronization is handled by Lumina CLI.                          |
 
 - Most important files of this config are none other than `parts.nix` and `flake.nix`.
 - `flake.nix` only holds the inputs and one call: `mkFlake` with `import-tree ./modules`. Every `.nix` file under `modules` becomes a flake-parts module.
@@ -142,9 +142,15 @@ The CodeRabbit review config (`.coderabbit.yaml`) checks pull requests to `test-
 ## Scripts and automation
 | File                                        | What it does                                                                                                                |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/sync-dms-settings`              | This dumps the DMS session's current configuration to `modules/home/alice/desktop/dms-settings.json`, though, this action could be replaced by Lumina CLI commands. |
-| `scripts/sync-dms-kdl`                   | Copies the DMS Niri color file from `~/.config/niri/dms` into the repo. Though... this isn't used much as `serpentine` mains Mango now as its WM, but it'll soon be replaced by Lumina CLI commands.                                                     |
-| `scripts/sync-noctalia-kdl`              | Copies `~/.config/niri/noctalia.kdl` to `modules/home/konoe/desktop/noctalia.kdl`. This one is also going to be replaced by Lumina CLI commands soon.                                         |
-| `scripts/setup-hooks.sh`                    | Sets `core.hooksPath` to `.githooks`.                                                                                       |
-| `.githooks/pre-commit`                      | Runs `sync-noctalia-kdl.sh` and stages `noctalia.kdl` before each commit.                                                   |
-| `.github/workflows/weekly-flake-update.yml` | Runs `nix flake update` every Monday at 05:00 UTC. It opens a pull request to `test-den` from `ci/weekly-flake-update`.     |
+| `lumina sync settings/dms`                  | Runs `dms ipc call settings dump` and writes the result to `modules/home/alice/desktop/dms-settings.json`. Available on `serpentine`. |
+| `lumina sync settings/dms-kdl`              | Copies `~/.config/niri/dms/colors.kdl` to `modules/home/alice/desktop/dms-colors.kdl`. Available on `serpentine` and used by the pre-commit hook. |
+| `lumina sync settings/noctalia`              | Runs `noctalia config export` and writes the result to `modules/home/konoe/desktop/noctalia.toml`. Available on `tanuki`. |
+| `lumina sync settings/noctalia-kdl`          | Copies `~/.config/niri/noctalia.kdl` to `modules/home/konoe/desktop/noctalia.kdl`. Available on `tanuki` and used by the pre-commit hook. |
+| `lumina sync self/rev`                       | Updates the `lumina` input in Alice's `flake.lock`. It can run from any directory. |
+| `lumina sync --list`                         | Lists all sync targets and the hosts that support them. |
+| `scripts/setup-hooks.sh`                    | Sets `core.hooksPath` to `.githooks`. |
+| `.githooks/pre-commit`                      | Runs `lumina hook pre-commit`. Lumina detects the hostname, syncs the host's KDL target, and stages the generated file. `serpentine` syncs `settings/dms-kdl`; `tanuki` syncs `settings/noctalia-kdl`. Other hosts have no pre-commit sync action. |
+| `.github/workflows/weekly-flake-update.yml` | Runs `nix flake update` every Monday at 05:00 UTC, evaluates all NixOS and Home Manager outputs, runs `nix flake check --no-build`, and opens a pull request to `test-den` from `ci/weekly-flake-update`. |
+| `.github/workflows/ci.yml` | Evaluates all systems within Alice. Yeah, that's all it does. |
+
+Lumina resolves the local Alice directory from `ALICE_DOTFILES`. Pass `--loc <path>` to override it. The `--loc` option can be used with sync targets, for example `lumina sync --loc /path/to/alice settings/dms`.
