@@ -48,8 +48,8 @@ root # dd if=nixos-sample.iso of=/dev/sdX bs=4M status=progress oflag=sync
 
 > [!WARNING]
 > A portion of the code within Alice is hardcoded to `/home/alice`. If you use a different username on install, change these files:
-> - `modules/hosts/serpentine/settings/user.nix` (home directory)
-> - `modules/hosts/serpentine/settings/programs.nix` (the `nh` flake path)
+> - `modules/hosts/ekpyrosis/settings/user.nix` (home directory)
+> - `modules/hosts/ekpyrosis/settings/programs.nix` (the `nh` flake path)
 > - `modules/home/alice/core.nix` (home directory)
 > - `modules/home/alice/cursor.nix` (cursor target directory)
 > - `modules/home/alice/desktop/dms.nix` (`configHome`)
@@ -99,7 +99,7 @@ If you think you did something wrong during install, you can cancel and get back
   	};
   }
   ```
-- Enabling flakes lets the `nix` command use `flake.nix`. This is mandatory. The `lantian` substituter is the binary cache of the CachyOS kernel (`nix-cachyos-kernel`), which Serpentine uses. With it, you don't compile the kernel yourself. Adding *only* "nix-command" and "flakes" is completely fine, but then the kernel builds from source.
+- Enabling flakes lets the `nix` command use `flake.nix`. This is mandatory. The `lantian` substituter is the binary cache of the CachyOS kernel (`nix-cachyos-kernel`), which Ekpyrosis uses. With it, you don't compile the kernel yourself. Adding *only* "nix-command" and "flakes" is completely fine, but then the kernel builds from source.
 - To clone alice, we need to have git installed in our system. Either use `nix-shell -p git` or add git to the `environment.systemPackages` block:
   ```nix
   {
@@ -126,7 +126,7 @@ user $ git clone -b test-den --single-branch https://github.com/hxrmonlka/alice.
 user $ nix-shell -p git
 [nix-shell:~/.local/share/alice]$ git clone ...
 ```
-- Serpentine sets `programs.nh.flake = "/home/alice/alice"`. The command `nh os switch` without arguments looks in that path. Clone Alice to `/home/alice/alice`, or change that line in `modules/hosts/serpentine/settings/programs.nix`.
+- Ekpyrosis sets `programs.nh.flake = "/home/alice/alice"`. The command `nh os switch` without arguments looks in that path. Clone Alice to `/home/alice/alice`, or change that line in `modules/hosts/ekpyrosis/settings/programs.nix`.
 ###### Using a different hardware config
 - Alice doesn't *automatically* fetch your `hardware-configuration.nix` within `/etc/nixos/` or something like that, you will need to add your `hardware-configuration.nix` somewhere in `./modules/hardware/profiles`. That directory holds the profiles that exist now: `a15.nix`, `noct.nix` and `qemu.nix`.
 - A good way of copying the whole `hardware-configuration.nix` file is to first, remove the comments at the very top, assuming it's only three lines, you can check it out:
@@ -178,7 +178,7 @@ user $ cat modules/hardware/profiles/my-hardware-config.nix | wl-copy
 ```
 - Your own file has more lines (file systems, swap, microcode). The structure stays the same. Do not forget the semicolon after the closing brace of your pasted module.
 - You'll notice that it looks very off in terms of readability. But that's okay, it can be fixed by Neovim later.
-- For now, we plan on wiring this module into a host. In this case, a good example would be `serpentine`, within `./modules/hosts/serpentine`, you'll find its `configuration.nix` file. Open it.
+- For now, we plan on wiring this module into a host. In this case, a good example would be `ekpyrosis`, within `./modules/hosts/ekpyrosis`, you'll find its `configuration.nix` file. Open it.
 - From there, you'd want to first remove the other hardware profile it uses and add the one you created:
 ```diff
       self.custom.hardwareModules.intelSettings
@@ -186,7 +186,7 @@ user $ cat modules/hardware/profiles/my-hardware-config.nix | wl-copy
 +     self.custom.hardwareModules.myHardwareConfig
       self.custom.hardwareModules.otdSettings
 ```
-- If you do not want to change Serpentine, make a new host. See [[Hosts]].
+- If you do not want to change Ekpyrosis, make a new host. See [[Hosts]].
 ###### Using a driver within `modules/hardware/drivers`
 - In your preferred host, you can use a different driver in which is absolutely customizable. These modules are:
 	- flake.*
@@ -197,9 +197,9 @@ user $ cat modules/hardware/profiles/my-hardware-config.nix | wl-copy
 			- vulkan
 		- nixosModules.*
 			- hardwareFramework
-- These are wired into `configuration.nix` or `default.nix`, within a host. Serpentine uses Intel, for example. The legacy profile is used, to configure it, go to `modules/hardware/settings/`. See [[Intel]], [[AMD]] and [[Nvidia]] for the options.
+- These are wired into `configuration.nix` or `default.nix`, within a host. Ekpyrosis uses Intel, for example. The legacy profile is used, to configure it, go to `modules/hardware/settings/`. See [[Intel]], [[AMD]] and [[Nvidia]] for the options.
 - After making changes, you may stage your changes with `git add .` before `nh os switch`, take a look at the project to see what it does: [nh](https://github.com/nix-community/nh).
-- home-manager is wired into `configuration.nix`, and it is installed as a NixOS module, so the system rebuild also applies your home configuration. On the first build, your hostname is still the one from the installer, so name the host: `nh os switch .#serpentine`. Yes, you can use `nix-shell` for this temporarily. After that first build, the hostname is `serpentine` and plain `nh os switch` works. Right after that, you're pretty much good to go.
+- home-manager is wired into `configuration.nix`, and it is installed as a NixOS module, so the system rebuild also applies your home configuration. On the first build, your hostname is still the one from the installer, so name the host: `nh os switch .#ekpyrosis`. Yes, you can use `nix-shell` for this temporarily. After that first build, the hostname is `ekpyrosis` and plain `nh os switch` works. Right after that, you're pretty much good to go.
 
 > [!TIP]
 > Did you forget to remove the old my-hardware-config.nix?
@@ -209,6 +209,6 @@ user $ cat modules/hardware/profiles/my-hardware-config.nix | wl-copy
 - If you want to test a host before you install it, use the dev shell in the repository:
 ```bash
 user $ nix develop
-user $ build-vm serpentine
+user $ build-vm ekpyrosis
 ```
 - `build-vm <host>` builds the host as a QEMU VM and starts it. Without a host name, it lists the available hosts.

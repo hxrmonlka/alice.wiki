@@ -23,7 +23,7 @@
   │   │       ├── desktop
   │   │       └── programs
   │   ├── hosts
-  │   │   ├── serpentine
+  │   │   ├── ekpyrosis
   │   │   │   └── settings
   │   │   └── tanuki
   │   │       └── settings
@@ -76,7 +76,7 @@
 
 | Namespace                      | Source                      | Description                                      |
 | ------------------------------ | --------------------------- | ------------------------------------------------ |
-| `flake.custom.serpentine`      | `modules/hosts/serpentine`  | System-level config for Serpentine.              |
+| `flake.custom.ekpyrosis`       | `modules/hosts/ekpyrosis`   | System-level config for Ekpyrosis.               |
 | `flake.custom.tanuki`          | `modules/hosts/tanuki`      | System-level config for Tanuki.                  |
 | `flake.custom.alice`           | `modules/home/alice`        | Home Manager modules for user alice.             |
 | `flake.custom.konoe`           | `modules/home/konoe`        | Home Manager modules for user konoe.             |
@@ -111,13 +111,13 @@ This keeps `drivers` a stable library of hardware capability, and `settings` a d
 ### Hardware modules today
 | Module                                  | File                                       | Options                   | Preset                                               |
 | --------------------------------------- | ------------------------------------------ | ------------------------- | ---------------------------------------------------- |
-| `hardwareModules.hardwareIntel`         | `drivers/intel.nix`                        | `hardware.alice.intel`    | `intelSettings` (Serpentine)                         |
+| `hardwareModules.hardwareIntel`         | `drivers/intel.nix`                        | `hardware.alice.intel`    | `intelSettings` (Ekpyrosis)                          |
 | `hardwareModules.hardwareAmd`           | `drivers/amd.nix`                          | `hardware.alice.amd`      | `amdSettings` (no host uses it yet)                  |
 | `hardwareModules.hardwareNvidia`        | `drivers/nvidia.nix`                       | `hardware.alice.nvidia`   | none yet                                             |
 | `hardwareModules.vulkan`                | `drivers/vulkan.nix`                       | `hardware.alice.vulkan`   | imported by `intelSettings`, `amdSettings`, `asusSettings` |
 | `nixosModules.hardwareFramework`        | `drivers/framework/default.nix`            | `hardware.alice.framework`| none yet                                             |
 | `hardwareModules.asusSettings`          | `settings/host-predetermined/asus-tuf.nix` | none                      | Tanuki                                               |
-| `hardwareModules.otdSettings`           | `settings/otd.nix`                         | none                      | Serpentine                                           |
+| `hardwareModules.otdSettings`           | `settings/otd.nix`                         | none                      | Ekpyrosis                                            |
 
 See [[Intel]], [[AMD]] and [[Nvidia]] for the options.
 
@@ -142,14 +142,14 @@ The CodeRabbit review config (`.coderabbit.yaml`) checks pull requests to `test-
 ## Scripts and automation
 | File                                        | What it does                                                                                                                |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `lumina sync settings/dms`                  | Runs `dms ipc call settings dump` and writes the result to `modules/home/alice/desktop/dms-settings.json`. Available on `serpentine`. |
-| `lumina sync settings/dms-kdl`              | Copies `~/.config/niri/dms/colors.kdl` to `modules/home/alice/desktop/dms-colors.kdl`. Available on `serpentine` and used by the pre-commit hook. |
+| `lumina sync settings/dms`                  | Runs `dms ipc call settings dump` and writes the result to `modules/home/alice/desktop/dms-settings.json`. Available on `ekpyrosis`.  |
+| `lumina sync settings/dms-kdl`              | Copies `~/.config/niri/dms/colors.kdl` to `modules/home/alice/desktop/dms-colors.kdl`. Available on `ekpyrosis` and used by the pre-commit hook.  |
 | `lumina sync settings/noctalia`              | Runs `noctalia config export` and writes the result to `modules/home/konoe/desktop/noctalia.toml`. Available on `tanuki`. |
 | `lumina sync settings/noctalia-kdl`          | Copies `~/.config/niri/noctalia.kdl` to `modules/home/konoe/desktop/noctalia.kdl`. Available on `tanuki` and used by the pre-commit hook. |
 | `lumina sync self/rev`                       | Updates the `lumina` input in Alice's `flake.lock`. It can run from any directory. |
 | `lumina sync --list`                         | Lists all sync targets and the hosts that support them. |
 | `scripts/setup-hooks.sh`                    | Sets `core.hooksPath` to `.githooks`. |
-| `.githooks/pre-commit`                      | Runs `lumina hook pre-commit`. Lumina detects the hostname, syncs the host's KDL target, and stages the generated file. `serpentine` syncs `settings/dms-kdl`; `tanuki` syncs `settings/noctalia-kdl`. Other hosts have no pre-commit sync action. |
+| `.githooks/pre-commit`                      | Runs `lumina hook pre-commit`. Lumina detects the hostname, syncs the host's KDL target, and stages the generated file. `ekpyrosis` syncs `settings/dms-kdl`; `tanuki` syncs `settings/noctalia-kdl`. Other hosts have no pre-commit sync action.  |
 | `.github/workflows/weekly-flake-update.yml` | Runs `nix flake update` every Monday at 05:00 UTC, evaluates all NixOS and Home Manager outputs, runs `nix flake check --no-build`, and opens a pull request to `test-den` from `ci/weekly-flake-update`. |
 | `.github/workflows/ci.yml` | Evaluates all systems within Alice. Yeah, that's all it does. |
 

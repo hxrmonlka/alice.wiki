@@ -15,7 +15,7 @@ These inputs in `flake.nix` shape most of the configuration:
 - `home-manager`: runs as a NixOS module in each host.
 - `easy-hosts`: registers the hosts.
 - `nixos-hardware`: hardware profiles. Tanuki uses `asus-fa506nc`.
-- `nix-cachyos-kernel`: the CachyOS kernel that Serpentine uses.
+- `nix-cachyos-kernel`: the CachyOS kernel that Ekpyrosis uses.
 - `dms`, `dank-greeter`, `danksearch` and `dgop`: DankMaterialShell and its parts.
 - `noctalia`: the Noctalia shell, which Konoe uses.
 - `quickshell`: the Quickshell toolkit that these shells run on.

@@ -6,7 +6,7 @@ Alice has one generic Intel module and one preset.
 | Module | `self.custom.hardwareModules.hardwareIntel` | `modules/hardware/drivers/intel.nix`  |
 | Preset | `self.custom.hardwareModules.intelSettings` | `modules/hardware/settings/intel.nix` |
 
-The module declares options in `hardware.alice.intel`. Serpentine uses the preset.
+The module declares options in `hardware.alice.intel`. Ekpyrosis uses the preset.
 
 ### GPU generations
 Set `gpu.generation` to the tier of your GPU.

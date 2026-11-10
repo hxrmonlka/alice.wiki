@@ -4,13 +4,13 @@ System hosts are made for many reasons and purposes, since putting a lot of feat
 Each host registers itself in `modules/hosts/default.nix` with easy-hosts:
 ```nix
 easy-hosts.hosts = {
-  serpentine.modules = [self.custom.serpentine.hostConfig];
+  ekpyrosis.modules = [self.custom.ekpyrosis.hostConfig];
   tanuki.modules = [self.custom.tanuki.hostConfig];
 };
 ```
 
-### Serpentine
-- [Reference](https://en.wikipedia.org/wiki/Serpentinite).
+### Ekpyrosis
+- [Reference](https://en.wikipedia.org/wiki/Ekpyrosis).
 - Purpose: The primary host of Alice. The main NixOS host (desktop).
 - Managed by: hxrmonlka and yixanni.
 - User: `alice` (zsh), configured with Home Manager.
@@ -47,6 +47,6 @@ easy-hosts.hosts = {
 ### Testing a host in a VM
 ```bash
 nix develop
-build-vm serpentine
+build-vm ekpyrosis
 ```
 `build-vm <host>` builds the host as a QEMU VM and starts it. Run it without an argument to list the hosts.
