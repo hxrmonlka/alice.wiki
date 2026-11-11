@@ -13,7 +13,7 @@ easy-hosts.hosts = {
 - [Reference](https://en.wikipedia.org/wiki/Ekpyrosis).
 - Purpose: The primary host of Alice. The main NixOS host (desktop).
 - Managed by: hxrmonlka and yixanni.
-- User: `alice` (zsh), configured with Home Manager.
+- User: `alice` (nushell), configured with Home Manager.
 - Hardware modules:
 	- `noctHardware`: the hardware profile (BTRFS, `kvm-intel`).
 	- `intelSettings`: Intel GPU with `generation = "legacy"`. See [[Intel]].
