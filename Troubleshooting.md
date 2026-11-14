@@ -1,7 +1,7 @@
 ## Troubleshooting
 Help and fix Alice's weak spots. Each item has a symptom, a cause and a fix.
 
-### A module in `_systems` has no effect
+### A module in `_dir` has no effect
 `import-tree` ignores path components that **contain an underscore** as the very first character of the name. Since Alice import modules with flake-parts, you'll have to remove the underscore, then make sure it is staged, since Nix does not evaluate untracked files, before re/building. (For validation: run `nix flake show`.)
 
 ### Two files define the same module name
